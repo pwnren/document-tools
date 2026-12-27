@@ -4,6 +4,8 @@ A lightweight, local image-to-PDF converter written in Go. Merge photographs, sc
 
 Designed for **Linux (including Debian)** and **Windows**, with a browser based graphical interface and a command-line interface. Conversion runs on your computer; images are not uploaded to an external conversion service.
 
+![Image to PDF Interface](preview.png)
+
 ## Features
 
 - Drag and drop or browse for images.
