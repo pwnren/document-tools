@@ -1,5 +1,3 @@
-# image-to-pdf
-Lightweight, offline image-to-PDF converter written in Go, featuring a graphical interface, multi-image page layouts, custom save locations, and cross-platform Linux and Windows support.
 # Image to PDF
 
 A lightweight, local image-to-PDF converter written in Go. Merge photographs, screenshots and scanned documents into a single printable PDF, or create individual PDFs.
