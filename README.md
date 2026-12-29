@@ -1,8 +1,8 @@
 # PDF Toolkit
 
-Local PDF operations with a Go web server and an offline pypdf processing engine.
+Local PDF operations with a Go web server and an offline pdf processing engine.
 
-Local URL: **http://127.0.0.1:8767**
+![PDF Toolkit Screenshot](pdftoolkit.png)
 
 ## Features
 
