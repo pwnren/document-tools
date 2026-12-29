@@ -4,6 +4,10 @@ A local research library for source documents, notes, reading progress and citat
 
 Local URL: **http://127.0.0.1:8766**
 
+## Screenshot
+
+![ResearchVault Dashboard](screenshots/researchvault.png)
+
 ## Features
 
 - Search title, author, publication details, tags, notes and indexed attachment text.
