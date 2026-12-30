@@ -62,6 +62,15 @@ organizing and visualizing chronological events.
 
 ![TimeTrace](./time-trace/timetrace.png)
 
+### [MemoryRoots](./memory-roots)
+
+A private, offline-first guided memory journal for documenting life events,
+reflections, Scripture connections, and personal testimony.
+
+- Capture approximate dates, seasons, people, feelings and lessons
+- Search and organize memories with JSON backups
+- Export individual memories or a complete story to DOCX, DOC, ODT, PDF, Markdown or TXT
+
 ## Project Goals
 
 - Open-source

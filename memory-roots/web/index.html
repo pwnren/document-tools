@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>MemoryRoots · A journal of your life</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="mark" aria-hidden="true">✦</div><div><strong>MemoryRoots</strong><span>Your life, one memory at a time.</span></div></div>
+ <div class="header-actions"><button id="backup" class="quiet">Backup</button><button id="import" class="quiet">Restore / import</button><button id="exportAll" class="quiet">Export story</button><button id="newTop" class="primary">+ New memory</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+</header>
+<div class="app">
+ <aside class="sidebar">
+  <div class="sidebar-head"><h2>My timeline</h2><span class="count" id="count">0</span></div>
+  <label class="sr-only" for="search">Search memories</label><input id="search" type="search" placeholder="Search memories, people, Scripture…">
+  <div class="filters"><label><span>Year</span><select id="yearFilter"><option value="">All years</option><option value="unknown">Year unknown</option></select></label><label><span>Status</span><select id="statusFilter"><option value="">All memories</option><option value="remembering">Remembering</option><option value="ready">Ready to write</option></select></label></div>
+  <div class="sort-row"><span>Timeline order</span><select id="order" aria-label="Timeline order"><option value="oldest">Oldest first</option><option value="newest">Newest first</option><option value="edited">Recently edited</option></select></div>
+  <div id="timeline" class="timeline" aria-label="Memories"></div>
+  <div class="sidebar-foot"><span class="dot"></span> Stored on this device</div>
+ </aside>
+ <main class="main">
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <section id="welcome" class="welcome">
+   <div class="welcome-art" aria-hidden="true"><span>✦</span></div>
+   <p class="eyebrow">A PLACE FOR YOUR STORY</p><h1>Every fragment matters.</h1>
+   <p>You don't need every date or every detail today. Start with the piece you remember, and add more when it comes back to you.</p>
+   <button class="primary" id="newWelcome">+ Capture a memory</button>
+   <div class="welcome-tips"><article><strong>Remember</strong><p>A year, a season, a place, a face, or even a feeling.</p></article><article><strong>Reflect</strong><p>Keep what happened separate from how you understand it now.</p></article><article><strong>Preserve</strong><p>Connect a lesson or Scripture, and export it for your memoir.</p></article></div>
+  </section>
+  <section id="editor" hidden>
+   <div class="editor-head"><div><p class="eyebrow" id="editorKicker">NEW MEMORY</p><h1 id="editorHeading">Capture a memory</h1><p class="subtle" id="editorMeta">Only the title is required; skip what you don't remember.</p></div><div class="actions"><button id="exportOne" class="quiet" type="button" hidden>Export memory</button><button id="delete" class="danger" type="button" hidden>Delete</button></div></div>
+   <form id="memoryForm">
+    <section class="panel">
+     <div class="panel-head"><h2><span class="step-icon">◷</span> Memory & time</h2><span class="muted">Start anywhere</span></div>
+     <label><span>Memory title <span class="required">*</span></span><input name="title" required maxlength="160" placeholder="e.g. A conversation that changed me"></label>
+     <div class="fields two"><label>How precisely do you remember the date?<select name="precision"><option value="unknown">I don't know yet</option><option value="year">Approximate year</option><option value="range">Range of years</option><option value="season">Season (year optional)</option><option value="month">Month and year</option><option value="exact">Exact date</option></select></label><label>Memory confidence<select name="confidence"><option value="unspecified">Not sure / not assessed</option><option value="clear">I remember this clearly</option><option value="partial">I remember parts</option><option value="uncertain">Uncertain / approximate</option><option value="documented">Supported by a record</option></select></label></div>
+     <div class="fields date-fields" id="dateFields" hidden>
+      <label id="yearWrap">Year<input name="year" type="number" min="1" max="9999" placeholder="2020"></label>
+      <label id="endYearWrap" hidden>End year<input name="endYear" type="number" min="1" max="9999" placeholder="2021"></label>
+      <label id="seasonWrap" hidden>Season<select name="season"><option value="">Choose…</option><option>Spring</option><option>Summer</option><option>Autumn</option><option>Winter</option></select></label>
+      <label id="monthWrap" hidden>Month<select name="month"><option value="">Choose…</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+      <label id="dayWrap" hidden>Day<input name="day" type="number" min="1" max="31"></label>
+     </div>
+     <label>Other time clues<textarea name="dateNote" rows="2" placeholder="Before Christmas, after an appointment, around age 20, during a job…"></textarea></label>
+     <div class="fields two"><label>Where was I?<input name="place" placeholder="Place, home, hospital, city…"></label><label>Who was there?<input name="people" placeholder="Names, relationships, people I remember"></label></div>
+    </section>
+    <section class="panel"><div class="panel-head"><h2><span class="step-icon">◇</span> What happened</h2><button type="button" class="quiet prompt" data-prompt="event">Recall prompts</button></div>
+     <div class="prompt-box" id="eventPrompt" hidden>What happened just before or after? What did you see, hear, smell, or notice? If you can only remember a fragment, record that fragment without guessing.</div>
+     <label>What happened?<textarea name="what" rows="5" placeholder="Write what you remember, even if it's only a few sentences."></textarea></label>
+     <div class="fields two"><label>Why did it happen, or why does it matter?<textarea name="why" rows="3" placeholder="What I know, what I believe, or what is still unclear…"></textarea></label><label>How did it unfold?<textarea name="how" rows="3" placeholder="Sequence, actions, conversations, context…"></textarea></label></div>
+     <label>Sensory clues & reminders<textarea name="cues" rows="3" placeholder="Songs, weather, sounds, smells, photographs, physical surroundings…"></textarea></label>
+    </section>
+    <section class="panel"><div class="panel-head"><h2><span class="step-icon">♡</span> How I felt</h2><button type="button" class="quiet prompt" data-prompt="feeling">Reflection prompts</button></div>
+     <div class="prompt-box" id="feelingPrompt" hidden>What emotions or physical sensations do you remember? What do you feel looking back? It's okay if the answers differ or aren't clear.</div>
+     <div class="fields two"><label>What did I feel at the time?<textarea name="feltThen" rows="4" placeholder="Emotion, thoughts, physical sensations…"></textarea></label><label>How do I feel about it now?<textarea name="feltNow" rows="4" placeholder="Looking back, how has my perspective changed?"></textarea></label></div>
+    </section>
+    <section class="panel faith"><div class="panel-head"><h2><span class="step-icon">✦</span> Faith & meaning</h2><button type="button" class="quiet prompt" data-prompt="faith">Reflection prompts</button></div>
+     <div class="prompt-box" id="faithPrompt" hidden>What passage brings comfort or perspective? What did you learn about faith, forgiveness, endurance, or yourself? You can revisit your interpretation over time.</div>
+     <label>Scripture reference(s)<input name="scripture" placeholder="e.g. Psalm 34:18; Romans 8:28"></label>
+     <label>Why does this Scripture fit?<textarea name="scriptureMeaning" rows="4" placeholder="Your personal connection, interpretation, prayer, or reflection…"></textarea></label>
+     <label>What did I learn?<textarea name="lesson" rows="4" placeholder="What changed in me? What would I tell someone facing a similar situation?"></textarea></label>
+    </section>
+    <section class="panel"><div class="panel-head"><h2><span class="step-icon">◎</span> Remember more later</h2><span class="muted">Optional</span></div>
+     <label>Evidence or memory sources<textarea name="evidence" rows="3" placeholder="Photos, messages, family, journals, records. Note what is confirmed versus recollected."></textarea></label>
+     <label>Questions to revisit<textarea name="followup" rows="3" placeholder="Who might I ask? What might I look up? What still doesn't fit?"></textarea></label>
+     <div class="fields two"><label>Tags (comma-separated)<input name="tags" placeholder="family, faith, recovery, testimony"></label><label>Writing status<select name="status"><option value="remembering">Remembering — not finished</option><option value="ready">Ready to write</option></select></label></div>
+    </section>
+    <div class="savebar"><div><strong id="saveState">Not saved yet</strong><small>You can return to fill in details later.</small></div><button type="submit" id="save" class="primary">Save memory</button></div>
+   </form>
+  </section>
+ </main>
+</div>
+<dialog id="exportDialog" class="export-dialog" aria-labelledby="exportTitle">
+ <div class="dialog-head"><div><h2 id="exportTitle">Export story</h2><p class="subtle" id="exportScope"></p></div><button type="button" id="closeExport" class="quiet" aria-label="Close export dialog">×</button></div>
+ <label for="exportFormat">File format</label>
+ <select id="exportFormat">
+  <option value="docx">Word document (.docx)</option>
+  <option value="doc">Word 97–2003 (.doc)</option>
+  <option value="odt">LibreOffice Writer (.odt)</option>
+  <option value="pdf">PDF document (.pdf)</option>
+  <option value="md">Markdown (.md)</option>
+  <option value="txt">Plain text (.txt)</option>
+ </select>
+ <p class="format-hint" id="formatHint"></p>
+ <p id="exportError" role="alert" class="export-error" hidden></p>
+ <div class="dialog-actions"><button type="button" id="cancelExport" class="quiet">Cancel</button><button type="button" id="downloadExport" class="primary">Export</button></div>
+</dialog>
+</body>
+</html>

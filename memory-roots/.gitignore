@@ -1,0 +1,5 @@
+/memoryroots
+/memoryroots.exe
+*.tmp
+memories.json
+memoryroots-backup-*.json
