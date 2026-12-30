@@ -1,6 +1,6 @@
 # DocWeave
 
-A self-hosted Go document-formatting application for creating consistently styled, printable research papers. The original theme recreates the teal, gold, navy and serif typography of the *Battle for the Human Soul* research collection. It formats your existing writing; it does not invent research, rewrite sentences, or generate citations.
+A self-hosted Go document-formatting application for creating consistently styled, printable research papers. The original theme recreates the teal, gold, navy research collection. It formats your existing writing; it does not invent research, rewrite sentences, or generate citations.
 
 ## Debian / Ubuntu installation
 
@@ -76,37 +76,4 @@ My conclusion.
 - A citation as supplied in the source.
 ```
 
-See examples/research-paper.md and examples/research-paper.docx.
 
-## Command line
-
-```bash
-./docweave --input examples/research-paper.docx --output paper.pdf
-./docweave --input notes.txt --output notes.pdf --title "My Research" --date "January 2027" --heading-color '#85394b' --title-color '#4d2030' --accent-color '#bd8b62' --paper a4 --body-size 12 --cover
-./docweave --input chapter.docx --output chapter.pdf --config docweave-settings.json
-./docweave --help
-```
-
-Exported JSON settings override command-line layout options when provided. Omit --output to create a new file next to the input with suffix _formatted.pdf. Existing PDFs are never overwritten. For a folder of DOCX files, after exporting your chosen settings (with an empty title), use:
-
-```bash
-mkdir -p formatted
-for f in manuscripts/*.docx; do
-  [ -f "$f" ] || continue
-  ./docweave --input "$f" --output "formatted/$(basename "${f%.docx}").pdf" --config docweave-settings.json
-done
-```
-
-## Limitations
-
-Complex Word shapes, smart art, fields, tracked changes, text boxes, exact original pagination, advanced table merging, and unsupported image types may not survive import or may be simplified. Inline pictures are placed as figures when possible. Remote images are not rendered; external image files referenced by text/HTML are not imported. Embedded DOCX/ODT/EPUB images supported by Pillow are extracted and displayed. Math may be displayed as literal source notation. Hyperlinks have visual link text; Word notes become endnotes. Table columns are equally sized. Local fonts are DejaVu serif, sans or mono, and other scripts may require a different font. Check the actual PDF for completeness before publishing. A very large or highly complex document may need to be split into several papers.
-
-The application is written in Go for its CLI, local web server, import and conversion orchestration. It invokes Pandoc and a bundled Python/ReportLab PDF renderer to match the prior papers. It does not upload documents as part of its own processing; Pandoc and LibreOffice handle third-party input, so trust the files you convert and consider disconnecting the network when processing sensitive documents.
-
-## Tests
-
-```bash
-go test ./...
-```
-
-The sample PDF was produced and visually inspected using the actual Pandoc DOCX import and ReportLab rendering pipeline. The alternate palette, A4 title page, embedded image, and endnote were tested. The Go compiler is unavailable in the creation environment, so the Go executable and end-to-end local interface have not been compiled or runtime-tested there. Build and run the tests on Debian before using it for important documents.
