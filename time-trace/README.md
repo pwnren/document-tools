@@ -2,6 +2,8 @@
 
 A chronological organizer for personal milestones, projects and research timelines.
 
+![TimeTrace Application](timetrace.png)
+
 Local URL: **http://127.0.0.1:8790**
 
 ## Features
