@@ -2,12 +2,12 @@
 
 A self-hosted Go document formatting application for creating consistently styled, printable research papers. The original theme recreates the teal, gold, navy research collection. It formats your existing writing; it does not invent research, rewrite sentences, or generate citations.
 
-## Debian / Ubuntu installation
 
 ![DocWeave Document Editor](docweaveprev.png)
 
-### Document Preview
 ![DocWeave Document Preview](docweaveprev2.png)
+
+## Debian / Ubuntu installation
 
 Open a terminal in the extracted DocWeave folder:
 
