@@ -51,6 +51,17 @@ photographs, screenshots and scanned documents into PDFs.
 
 ![Image to PDF](./image-to-pdf/preview.png)
 
+### [TimeTrace](./time-trace)
+
+A local timeline management application for documenting,
+organizing and visualizing chronological events.
+
+- Create and organize dated events with notes and attachments
+- Search and filter timeline records by category
+- Import and export records in CSV or JSON format
+
+![TimeTrace](./time-trace/timetrace.png)
+
 ## Project Goals
 
 - Open-source
