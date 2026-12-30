@@ -71,6 +71,11 @@ reflections, Scripture connections, and personal testimony.
 - Search and organize memories with JSON backups
 - Export individual memories or a complete story to DOCX, DOC, ODT, PDF, Markdown or TXT
 
+![MemoryRoots screenshot 1](./memory-roots/memroots1.png)
+![MemoryRoots screenshot 2](./memory-roots/2.png)
+![MemoryRoots screenshot 3](./memory-roots/3.png)
+![MemoryRoots screenshot 4](./memory-roots/4.png)
+
 ## Project Goals
 
 - Open-source
