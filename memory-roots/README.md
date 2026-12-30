@@ -2,6 +2,16 @@
 
 A private, offline-first guided memory journal for reconstructing life events, reflections, and personal testimony one detail at a time. Built in Go with an embedded browser interface (HTML/CSS/JavaScript) and no required third-party Go dependencies. LibreOffice Writer is optional for legacy DOC and PDF export.
 
+## Screenshots
+
+![MemoryRoots screenshot 1](./memroots1.png)
+
+![MemoryRoots screenshot 2](./2.png)
+
+![MemoryRoots screenshot 3](./3.png)
+
+![MemoryRoots screenshot 4](./4.png)
+
 ## Quick start
 
 Requires **Go 1.22 or later**. No database server, Node, Python, accounts or API keys are necessary to run the application.
