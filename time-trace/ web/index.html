@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="timetrace-token" content="__TOKEN__">
+<title>TimeTrace</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="mark" id="mark">T</span><div><strong id="app-name">TimeTrace</strong><div class="muted small">Local workspace</div></div></div>
+    <nav class="side-nav">
+      <button id="nav-main" class="nav selected"><span id="nav-icon">▦</span><span id="nav-label">Records</span></button>
+      <button id="nav-backup" class="nav"><span>↓</span>Data &amp; backups</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="local-dot"></div><div><strong>Local storage</strong><div class="small muted" id="save-status">Connecting…</div></div></div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="breadcrumb" id="breadcrumb">Workspace</div><div class="row"><button id="import-btn" class="button secondary">Import</button><button id="new-btn" class="button primary">+ New record</button></div></header>
+    <section class="main-inner" id="main-view">
+      <div class="page-heading"><div><h1 id="heading">Your records</h1><p id="intro" class="muted"></p></div><button class="button secondary" id="print-btn">Print view</button></div>
+      <div class="stats" id="stats"></div>
+      <section class="panel list-panel">
+        <div class="panel-title"><div><h2 id="list-heading">Records</h2><p class="muted small" id="result-count">Loading…</p></div><div class="row"><button class="button secondary" id="export-csv">Export CSV</button><button class="button ghost" id="sample-btn">Load sample</button></div></div>
+        <div class="toolbar">
+          <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Search records" placeholder="Search records…"></label>
+          <select id="filter-category" aria-label="Filter records"><option value="">All categories</option></select>
+          <select id="filter-status" aria-label="Filter by status"><option value="">All statuses</option></select>
+          <select id="sort" aria-label="Sort records"><option value="recent">Recently updated</option><option value="name">Name A–Z</option><option value="date">Date / support deadline</option></select>
+        </div>
+        <div id="records" class="records"></div>
+      </section>
+    </section>
+    <section class="main-inner hidden" id="backup-view">
+      <div class="page-heading"><div><h1>Data &amp; backups</h1><p class="muted">Keep a portable copy of your local records and attached files.</p></div></div>
+      <section class="panel data-panel">
+        <h2>Workspace location</h2><p class="muted">Files remain on this computer. Keep this directory private and back it up regularly.</p><div class="path" id="data-path"></div>
+        <div class="data-actions">
+          <article><h3>Complete backup</h3><p class="muted">ZIP containing records, original attachments and indexed text. Includes restore instructions.</p><button class="button primary" id="backup-btn">Download backup ZIP</button></article>
+          <article><h3>Portable records</h3><p class="muted">Export metadata and notes as JSON. Attachments are not included in this export.</p><button class="button secondary" id="export-json">Export JSON</button></article>
+          <article><h3>Import records</h3><p class="muted">Append records from compatible JSON or CSV; existing records are not overwritten.</p><button class="button secondary" id="import-btn-alt">Import records</button></article>
+          <article id="citation-export-box" class="hidden"><h3>Bibliography</h3><p class="muted">Download citation drafts in BibTeX for your research workflow.</p><button id="export-bib" class="button secondary">Export BibTeX</button></article>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+<input type="file" id="import-file" accept=".json,.csv" hidden>
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+<dialog id="editor" class="editor">
+  <div class="dialog-head"><div><h2 id="editor-title">New record</h2><p class="muted small" id="editor-subtitle">Add your record details</p></div><button type="button" id="close-editor" class="button icon-btn" aria-label="Close editor">×</button></div>
+  <form id="record-form">
+    <div id="fields" class="field-grid"></div>
+    <section class="attachment-section"><h3>Attachments</h3><p class="small muted" id="attachment-hint">PDF, text, CSV and image files (40 MiB each).</p><div id="attached-list"></div><label class="upload"><span>Choose files</span><input id="attach-input" type="file" multiple accept=".pdf,.txt,.md,.csv,.png,.jpg,.jpeg,.webp"></label></section>
+    <div id="citation-actions" class="hidden row"><button type="button" id="copy-cite" class="button secondary">Copy citation draft</button><button type="button" id="copy-bib" class="button secondary">Copy BibTeX</button></div>
+    <div class="inline-error hidden" id="form-error" role="alert"></div>
+    <div class="dialog-footer"><button type="button" id="delete-record" class="button danger hidden">Delete record</button><span class="spacer"></span><button type="button" id="cancel-editor" class="button secondary">Cancel</button><button id="save-record" class="button primary" type="submit">Save record</button></div>
+  </form>
+</dialog>
+<dialog id="preview" class="preview-dialog"><div class="dialog-head"><h2 id="preview-title">Attachment</h2><button type="button" class="button icon-btn" id="close-preview" aria-label="Close preview">×</button></div><div id="preview-content"></div><div class="dialog-footer"><button id="download-attachment" class="button primary" type="button">Download original</button></div></dialog>
+</body></html>
