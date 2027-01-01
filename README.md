@@ -89,12 +89,3 @@ reflections, Scripture connections, and personal testimony.
 See each application's README for installation instructions
 and system requirements.
 
-## License
-
-MIT License
-professional research papers and printable PDF documents.
-
-- Custom themes, fonts, colors and page layouts
-- TXT, Markdown and Word document support
-- PDF generation and document preview
-
